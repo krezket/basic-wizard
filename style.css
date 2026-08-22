@@ -23,6 +23,9 @@ header {
         /* -webkit-backdrop-filter: blur(15px); */
         backdrop-filter: blur(3px);
 }
+.wiz-1 {
+        width: 200px;
+}
 
 /* .button-con { */
 /*         display: flex; */

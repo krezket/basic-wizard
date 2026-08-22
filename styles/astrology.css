@@ -4,6 +4,8 @@
 }
 
 .astrology {
+        display: flex;
+        justify-content: center;
         color: white;
         border: 1px solid darkred;
         border-radius: 10px;
@@ -13,6 +15,12 @@
 .astro-form-con {
         display: flex;
         flex-direction: column;
+        /* align-items: center; */
+}
+@media (min-width: 768px) {
+        .astro-form-con {
+                width: 500px;
+        }
 }
 
 .astro-form-con h1 {
