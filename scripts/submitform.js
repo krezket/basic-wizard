@@ -89,4 +89,3 @@ const H_URL = "https://basic-wizard-backend-04b2d718d7ba.herokuapp.com/api/astro
         alert('An error occurred while sending.');
     }
 };
-

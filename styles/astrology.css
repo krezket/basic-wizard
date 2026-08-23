@@ -29,7 +29,13 @@
 .astro-form-con.gone {
         display: none;
 }
-
+.screen {
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+}
+.screen.hidden {
+        display: none;
+}
 .results-con {
         display: none;
 }
