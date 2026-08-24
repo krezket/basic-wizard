@@ -25,14 +25,15 @@
 
 .astro-form-con h1 {
         padding: 0 10px 0 10px;
+        transition: opacity 0.5s ease-in-out;
 }
 .astro-form-con.gone {
         display: none;
 }
-.screen {
-        opacity: 0;
-        transition: opacity 0.5s ease-in-out;
-}
+/* .screen { */
+/*         opacity: 0; */
+/*         transition: opacity 0.5s ease-in-out; */
+/* } */
 .screen.hidden {
         display: none;
 }
@@ -48,6 +49,8 @@
 
 .title-sign {
         width: 200px;
+        padding-bottom: 20px;
+        background-image: url('../assets/sun.png');
 }
 
 .name-title {

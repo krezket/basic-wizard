@@ -321,9 +321,7 @@
                                                                 <option value="59">59</option>
                                                         </select>
                                                 </div>
-                                                <div class="screen hidden" id="loading-screen">
-                                                        <h1>Loading... Please wait...</h1>
-                                                </div>
+
                                                 <div class="dropdown-box">
                                                         <div class="selected-item">
                                                                 <label for="country">𝕮𝖔𝖚𝖓𝖙𝖗𝖞:<label>
@@ -358,6 +356,10 @@
                                         <button class="form-submit" type='submit' onclick="submitForm()">
                                                 <h3>Submit</h3>
                                         </button>
+                                </div>
+
+                                <div class="screen hidden" id="loading-screen">
+                                        <h1>Loading... Please wait...</h1>
                                 </div>
 
                                 <div class="results-con" id="chart">
@@ -487,6 +489,9 @@
                                                 </div>
                                                 <h2 id="mean_lilith"></h2>
                                         </div>
+                                        <button type="submit" onClick="resetChart()">
+                                                <h3>Restart</h3>
+                                        </button>
                         </section>
 
                         <section>
@@ -504,6 +509,17 @@
                                 </div>
                         </footer>
                 </main>
+                <script>
+                function resetChart() {
+
+                        const astrocon = document.querySelector('.astro-form-con');
+                        const resultcon = document.querySelector('.results-con');
+
+                        astrocon.classList.remove('gone')
+                        resultcon.classList.remove('active')
+                        document.getElementById('svg-container').innerHTML = '' 
+                } 
+                </script>
                 <script type="module" src="./scripts/dropcity.js"></script>
                 <script type="module" src="./scripts/dropcountry.js"></script>
                 <script src="./scripts/submitform.js"></script>

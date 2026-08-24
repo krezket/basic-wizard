@@ -35,7 +35,7 @@ async function submitForm() {
     formValues.timezone = timezone;
     formValues.nation = nation;
 
-    // for debuggind
+    // for debugging
     // console.log(formValues);
 
     /*  */ /*  */ /*  */ /*  */ 
@@ -52,27 +52,21 @@ const H_URL = "https://basic-wizard-backend-04b2d718d7ba.herokuapp.com/api/astro
             const data = await response.json();
             const subject = data.chart_data.subject;
 
-            // 1. Create an array of all the exact keys used in your API and HTML IDs
             const bodies = [
                 'sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 
                 'saturn', 'uranus', 'neptune', 'pluto', 'ascendant', 
                 'descendant', 'chiron', 'mean_lilith'
             ];
 
-            // 2. Optional: If you specifically need an array of the actual objects for later use
             const planetObjectsArray = bodies.map(body => subject[body]);
 
-            // 3. Loop through the array to log data and update the DOM
             bodies.forEach(body => {
                 const celestialObject = subject[body];
 
-                // Log the object
                 console.log(`${body}:`, celestialObject);
 
-                // Find the HTML element by its ID and update it
                 const element = document.getElementById(body);
                 if (element && celestialObject) {
-                    // Use textContent instead of innerHTML for better performance and security
                     element.textContent = `${celestialObject.sign} ${celestialObject.emoji}`; 
                 }
             });
