@@ -48,24 +48,62 @@
 }
 
 .title-sign {
-        width: 200px;
-        padding-bottom: 20px;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 15px;
+        min-height: 150px;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        font-size: larger;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         .name-title {
                 display: flex;
                 flex-direction: row;
+                align-items: center;
+                gap: 10px;
+        }
+        h1, h2 {
+                margin: 0;
         }
 }
 #title-sun {
         background-image: url('../assets/sun.png');
-        background-size: contain;
-        background-position: center;
-        background-repeat: no-repeat;
 }
-        width: 200px;
-        padding-bottom: 20px;
-        background-image: url('../assets/sun.png');
-        background-size: cover;
+#title-moon {
+        background-image: url('../assets/moon.png');
 }
+#title-mercury {
+        background-image: url('../assets/mercury.png');
+}
+#title-venus {
+        background-image: url('../assets/venus.png');
+}
+#title-mars {
+        background-image: url('../assets/mars.png');
+}
+#title-jupiter {
+        background-image: url('../assets/jupiter.png');
+}
+#title-saturn {
+        background-image: url('../assets/saturn.png');
+}
+#title-uranus {
+        background-image: url('../assets/uranus.png');
+}
+#title-neptune {
+        background-image: url('../assets/neptune.png');
+}
+#title-pluto {
+        background-image: url('../assets/pluto.png');
+}
+
+/*         background-size: cover; */
+/* } */
 
 
 #name {
