@@ -73,9 +73,9 @@
         }
 }
 .planet-bg {
-        position: absolute;
-        top: 50%;
-        left: 50%;
+        /* position: absolute; */
+        /* top: 50%; */
+        /* left: 50%; */
         transform: tranlate(-50%, -50%);
         width: 150px;
         height: 150px;
