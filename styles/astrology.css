@@ -294,7 +294,60 @@ label {
         font-weight: 500;
 }
 
-/* Simple fade-in animation for smoother UX */
+.form-submit {
+    appearance: none;
+    outline: none;
+    padding: 10px 40px;
+    margin: 20px; /* Adjust as needed for your layout */
+    cursor: pointer;
+    background: linear-gradient(to bottom, #3a322c, #1a1614);
+    border: 2px solid #a8b2bc;
+    border-radius: 3px; 
+    box-shadow: 
+        0 0 0 4px #1a1614,           /* Outer dark rim */
+        0 0 0 6px #a8b2bc,           /* Outer gold rim */
+        inset 0 0 15px rgba(0,0,0,0.9), /* Deep inner shadow for depth */
+        0 8px 15px rgba(0,0,0,0.6);  /* Drop shadow on the page */
+    transition: all 0.2s ease-in-out;
+}
+
+.form-submit h3 {
+    margin: 0;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; 
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #d8e1e8;
+    text-shadow: 2px 2px 4px rgba(0,0,0,1), 0 0 10px rgba(244, 211, 121, 0.3);
+    transition: all 0.2s ease-in-out;
+}
+
+.form-submit:hover {
+    background: linear-gradient(to bottom, #4a403a, #2a2420);
+    box-shadow: 
+        0 0 0 4px #1a1614, 
+        0 0 0 6px #e2e8f0, /* Gold rim gets brighter */
+        inset 0 0 15px rgba(0,0,0,0.9), 
+        0 12px 20px rgba(0,0,0,0.8);
+    transform: translateY(-2px); /* Lifts up slightly */
+}
+
+.form-submit:hover h3 {
+    color: #fff4c2; /* Text brightens */
+    text-shadow: 2px 2px 4px rgba(0,0,0,1), 0 0 15px rgba(255, 215, 0, 0.7);
+}
+
+.form-submit:active {
+    transform: translateY(3px); /* Pushes down */
+    background: #1a1614;
+    box-shadow: 
+        0 0 0 4px #1a1614, 
+        0 0 0 6px #6c7782, /* Gold gets darker/pressed */
+        inset 0 0 20px rgba(0,0,0,1), 
+        0 2px 4px rgba(0,0,0,0.8);
+}
+
 @keyframes fadeIn {
         from {
                 opacity: 0;
