@@ -75,6 +75,11 @@ const H_URL = "https://basic-wizard-backend-04b2d718d7ba.herokuapp.com/api/astro
             document.getElementById('svg-container').innerHTML = data.chart;
             astrocon.classList.add('gone')
             resultcon.classList.add('active')
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "smooth", 
+            })
         } else {
             alert('An error occurred while sending.');
         } 
