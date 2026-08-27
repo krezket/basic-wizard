@@ -10,6 +10,9 @@
         border: 1px solid darkred;
         border-radius: 10px;
         backdrop-filter: blur(1.5px);
+        margin-bottom: 50px;
+        /* margin-top: 50px; */
+        padding-top: 15px;
 }
 
 .astro-form-con {
@@ -24,9 +27,13 @@
 }
 
 .astro-form-con h1 {
-        padding: 0 10px 0 10px;
+        margin: 20px 0 10px 5px;
         transition: opacity 0.5s ease-in-out;
 }
+.section-title {
+        color: white;
+}
+
 .astro-form-con.gone {
         display: none;
 }
@@ -82,41 +89,6 @@
         z-index: -1;
 }
 
-/* #title-sun { */
-/*         background-image: url('../assets/sun.png'); */
-/* } */
-/* #title-moon { */
-/*         background-image: url('../assets/moon.png'); */
-/* } */
-/* #title-mercury { */
-/*         background-image: url('../assets/mercury.png'); */
-/* } */
-/* #title-venus { */
-/*         background-image: url('../assets/venus.png'); */
-/* } */
-/* #title-mars { */
-/*         background-image: url('../assets/mars.png'); */
-/* } */
-/* #title-jupiter { */
-/*         background-image: url('../assets/jupiter.png'); */
-/* } */
-/* #title-saturn { */
-/*         background-image: url('../assets/saturn.png'); */
-/* } */
-/* #title-uranus { */
-/*         background-image: url('../assets/uranus.png'); */
-/* } */
-/* #title-neptune { */
-/*         background-image: url('../assets/neptune.png'); */
-/* } */
-/* #title-pluto { */
-/*         background-image: url('../assets/pluto.png'); */
-/* } */
-
-/*         background-size: cover; */
-/* } */
-
-
 #name {
         padding: 0 20px 0 20px;
 }
@@ -124,20 +96,20 @@
 form {
         display: flex;
         flex-direction: column;
+        margin-bottom: 50px;
         /* max-width: 200px; */
-        margin: 10px;
 }
 
 label {
         font-size: 1.5rem;
         padding-top: 10px;
 }
+.wizard-name {
+        margin: 10px 10px 25px 10px;
+}
 
 .wizard-name input,
 .select-con select {
-        /* padding: 8px 12px; */
-        /* border-radius: 4px; */
-        /* border: 1px solid #ddd; */
         width: 100%;
         padding: 12px 15px;
         background: rgba(0, 229, 255, 0.05); /* Very transparent cyan */
@@ -149,19 +121,25 @@ label {
         outline: none;
         transition: all 0.3s ease;
 }
+option {
+        color: black;
+} 
 
 .select-con {
         display: flex;
         /* align-items: center; */
         flex-direction: column;
-        padding-top: 15px;
+        margin: 10px;
         /* max-width: 100px; */
+}
+#birthday {
+        margin-bottom: 25px;
 }
 
 .dropdown-box-2,
 .dropdown-box {
         position: relative;
-        padding-top: 20px;
+        margin: 10px;
 }
 
 .dropdown-box-2 input,
@@ -173,6 +151,7 @@ label {
         outline: none;
         font-size: 1rem;
         transition: border-color 0.2s ease;
+        color: #fff;
 }
 
 .dropdown-box-2 input:focus,
@@ -193,9 +172,9 @@ label {
         cursor: pointer;
         width: 100%;
         padding: 12px 15px;
-        background: rgba(0, 229, 255, 0.05); /* Very transparent cyan */
+        background: rgba(0, 229, 255, 0.05); 
         /* border: 1px solid #00e5ff; */
-        color: #fff;
+        /* color: #fff; */
         /* font-family: 'Share Tech Mono', monospace; */
         font-size: 1rem;
         outline: none;
@@ -277,7 +256,8 @@ label {
         font-size: 0.95rem;
         padding: 10px 15px;
         cursor: pointer;
-        color: #333;
+        color: #1a1614 !important;
+        /* color: #333; */
         transition: background-color 0.15s ease;
 }
 
@@ -289,7 +269,7 @@ label {
 .dropdown-box-2 .dropdown-content-2 ul li.active,
 .dropdown-box .dropdown-content ul li.active {
         background-color: #e6f2ff;
-        color: #007bff;
+        /* color: #007bff; */
         font-weight: 500;
 }
 
@@ -333,7 +313,6 @@ label {
 }
 
 .form-submit:hover h3 {
-    color: #fff4c2; /* Text brightens */
     text-shadow: 2px 2px 4px rgba(0,0,0,1), 0 0 15px rgba(255, 215, 0, 0.7);
 }
 

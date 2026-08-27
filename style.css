@@ -22,6 +22,10 @@ header {
         border-radius: 10px;
         /* -webkit-backdrop-filter: blur(15px); */
         backdrop-filter: blur(3px);
+        margin-bottom: 25px;
+}
+.title {
+        width: 222px;
 }
 .wiz-1 {
         width: 50px;
