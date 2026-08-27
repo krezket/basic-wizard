@@ -7,6 +7,7 @@ async function submitForm() {
     const inputs = document.querySelectorAll('input');
     const select = document.querySelectorAll('select');
     const astrocon = document.querySelector('.astro-form-con');
+    const sectitle = document.querySelector('.section-title');
     const resultcon = document.querySelector('.results-con');
     const latitude = localStorage.getItem('latitude');
     const longitude = localStorage.getItem('longitude');
@@ -73,6 +74,7 @@ const H_URL = "https://basic-wizard-backend-04b2d718d7ba.herokuapp.com/api/astro
 
             // Set the SVG
             document.getElementById('svg-container').innerHTML = data.chart;
+            sectitle.classList.add('gone')
             astrocon.classList.add('gone')
             resultcon.classList.add('active')
             window.scrollTo({

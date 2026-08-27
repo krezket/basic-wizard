@@ -533,6 +533,11 @@
                         astrocon.classList.remove('gone')
                         resultcon.classList.remove('active')
                         document.getElementById('svg-container').innerHTML = '' 
+                        window.scrollTo({
+                                top: 0,
+                                left: 0,
+                                behavior: "smooth", 
+                        })
                 } 
                 </script>
                 <script type="module" src="./scripts/dropcity.js"></script>
