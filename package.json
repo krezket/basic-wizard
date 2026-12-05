@@ -1,15 +1,10 @@
 {
         "name": "basic-wizard",
         "version": "1.0.0",
-        "description": "",
+        "description": "Birth chart generator. Static front end; the API key lives in basic-wizard-backend.",
         "author": "krezket",
-        "type": "commonjs",
-        "main": "index.js",
+        "type": "module",
         "scripts": {
                 "test": "echo \"Error: no test specified\" && exit 1"
-        },
-        "dependencies": {
-                "axios": "^1.19.0",
-                "dotenv": "^17.4.2"
         }
 }

@@ -40,13 +40,6 @@
 .astro-form-con.gone {
         display: none;
 }
-/* .screen { */
-/*         opacity: 0; */
-/*         transition: opacity 0.5s ease-in-out; */
-/* } */
-.screen.hidden {
-        display: none;
-}
 .results-con {
         display: none;
 }
@@ -112,6 +105,7 @@ label {
 }
 
 .wizard-name input,
+.select-con input,
 .select-con select {
         width: 100%;
         padding: 12px 15px;
@@ -124,6 +118,24 @@ label {
         outline: none;
         transition: all 0.3s ease;
 }
+
+.wizard-name input::placeholder,
+.select-con input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+}
+
+.wizard-name input:focus,
+.select-con input:focus {
+        border-color: #a8b2bc;
+        background: rgba(0, 229, 255, 0.12);
+}
+
+/* Set by the birth field checks */
+.select-con input.field-error {
+        border-color: #ff6b6b;
+        background: rgba(255, 107, 107, 0.12);
+}
+
 option {
         color: black;
 } 
