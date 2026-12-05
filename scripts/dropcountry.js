@@ -1,4 +1,5 @@
 import { getCountry } from '../API/countrySearchAPI.js';
+import { clearBirthPlace } from './location.js';
 
 document.addEventListener("DOMContentLoaded", () => {
         const dropdown = document.querySelector(".dropdown-box");
@@ -7,9 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const searchInput = document.querySelector(".search-input input");
         const listContainer = document.querySelector(".dropdown-content ul");
         const listContainer2 = document.querySelector(".dropdown-content-2 ul");
+        const submitButton = document.querySelector("#submit-chart");
         const preName = localStorage.getItem("country_name")
         const preID = localStorage.getItem("country_id")
-
         let debounceTimer;
 
         if (!preName && !preID) {
@@ -47,20 +48,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         if (item.dataset.fullObject) {
                                 const fullData = JSON.parse(item.dataset.fullObject);
-                                // console.log("Full Selected Object:", fullData);
-                                // console.log("country_id:", fullData.id);
+
                                 localStorage.setItem("country_id", fullData.id);
                                 localStorage.setItem("country_name", fullData.name);
                                 localStorage.setItem("country_code", fullData.iso2);
 
-                                localStorage.removeItem("id");
-                                localStorage.removeItem("latitude");
-                                localStorage.removeItem("longitude");
+                                // The old city belongs to the old country: drop its
+                                // coordinates and lock submit until a new city is picked.
+                                clearBirthPlace();
+
+                                if (submitButton) {
+                                        submitButton.disabled = true;
+                                }
+
                                 selectedInput2.value = "Select";
-                                listContainer2.innerHTML = '<li class"dropdown-item-2 active">Select</li>'
+                                listContainer2.innerHTML = '<li class="dropdown-item-2 active">Select</li>';
                         } else {
                                 console.log("Selected text:", item.textContent);
                         }
+
                         // Close dropdown and clear search
                         dropdown.classList.remove("active");
                         searchInput.value = "";
@@ -83,15 +89,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         try {
                                 // Pass the search value to your API
                                 const apiResponse = await getCountry(searchValue);
-                                // console.log(apiResponse)
-
-                                // Render the new items
                                 renderDropdownItems(apiResponse);
                         } catch (error) {
                                 console.error("Failed to fetch countries:", error);
                                 listContainer.innerHTML = '<li class="dropdown-item no-results">Error loading data</li>';
                         }
-                }, 200); // Waits 300ms after user stops typing
+                }, 200); // Waits 200ms after user stops typing
         });
 
         // 4. Render Dynamic Items
@@ -109,9 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         const li = document.createElement("li");
                         li.className = "dropdown-item";
                         li.textContent = country.name || country;
-
                         li.dataset.fullObject = JSON.stringify(country);
-
                         listContainer.appendChild(li);
                 });
         }

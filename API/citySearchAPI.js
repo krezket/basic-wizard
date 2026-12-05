@@ -1,22 +1,19 @@
-const H_URL = "https://basic-wizard-backend-04b2d718d7ba.herokuapp.com/api/cities?q="
-// const L_URL = `http://localhost:3000/api/cities?q=${searchQuery}`;
+const H_URL = "https://basic-wizard-backend-04b2d718d7ba.herokuapp.com/api/cities"
+// const H_URL = "http://localhost:3000/api/cities";
 
-export async function getCity(searchQuery) {
-        // Point this to your new local Node.js server
-        const url = `${H_URL}${searchQuery}`;
+export async function getCity(searchQuery, countryId) {
+        // Encoded properly so a city name containing & or # can't corrupt the query.
+        const params = new URLSearchParams({ q: searchQuery });
 
-        try {
-                const response = await fetch(url);
-
-                if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const data = await response.json();
-                return data;
-
-        } catch (error) {
-                console.error("Error fetching country data from backend:", error);
-                return [];
+        if (countryId) {
+                params.set("country_id", countryId);
         }
+
+        const response = await fetch(`${H_URL}?${params}`);
+
+        if (!response.ok) {
+                throw new Error(`City search failed with status ${response.status}`);
+        }
+
+        return response.json();
 }

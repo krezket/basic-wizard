@@ -1,21 +1,14 @@
 const H_URL = "https://basic-wizard-backend-04b2d718d7ba.herokuapp.com/api/citydetails/"
+// const H_URL = "http://localhost:3000/api/citydetails/";
 
+// Throws on failure. Returning an empty value here used to end up stored as
+// the literal string "undefined", which then passed every truthiness check.
 export async function getCityDetails(id) {
-        const url = `${H_URL}${id}`;
-        // const url = `http://localhost:3000/api/citydetails/${searchQuery}`;
-        console.log(url)
-        try {
-                const response = await fetch(url);
+        const response = await fetch(`${H_URL}${encodeURIComponent(id)}`);
 
-                if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                }
+        if (!response.ok) {
+                throw new Error(`City details failed with status ${response.status}`);
+        }
 
-                const data = await response.json();
-                return data;
-
-        } catch (error) {
-                console.error("Error fetching country data from backend:", error);
-                return [];
-        };
-};
+        return response.json();
+}

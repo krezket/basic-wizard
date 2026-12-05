@@ -1,13 +1,32 @@
 import { getCity } from '../API/citySearchAPI.js';
 import { getCityDetails } from '../API/citydetailsAPI.js';
+import { setBirthPlace, getBirthPlace, clearBirthPlace } from './location.js';
 
 document.addEventListener("DOMContentLoaded", () => {
         const dropdown = document.querySelector(".dropdown-box-2");
         const selectedInput = document.querySelector(".selected-item-2 input");
         const searchInput = document.querySelector(".search-input-2 input");
         const listContainer = document.querySelector(".dropdown-content-2 ul");
-
+        const submitButton = document.querySelector("#submit-chart");
         let debounceTimer;
+
+        // The submit button stays locked until coordinates have actually arrived.
+        function setSubmitEnabled(enabled) {
+                if (submitButton) {
+                        submitButton.disabled = !enabled;
+                }
+        }
+
+        // Restore the previously selected city so the label and the stored
+        // coordinates always describe the same place.
+        const storedPlace = getBirthPlace();
+
+        if (storedPlace) {
+                selectedInput.value = storedPlace.label;
+                setSubmitEnabled(true);
+        } else {
+                setSubmitEnabled(false);
+        }
 
         // 1. Toggle dropdown & close when clicking outside
         document.addEventListener("click", (e) => {
@@ -31,58 +50,57 @@ document.addEventListener("DOMContentLoaded", () => {
                 const item = e.target.closest(".dropdown-item-2");
 
                 if (item && !item.classList.contains("no-results")) {
-                        // Update input value
-                        selectedInput.value = item.textContent;
-
-                        if (item.dataset.fullObject) {
-                                const fullData = JSON.parse(item.dataset.fullObject);
-                                // console.log("Full Selected Object:", fullData);
-                                // console.log("id:", fullData.id)
-                                localStorage.setItem("id", fullData.id)
-                                try {
-                                        const citydetails = await getCityDetails(fullData.id)
-                                        localStorage.setItem("latitude", citydetails.latitude)
-                                        localStorage.setItem("longitude", citydetails.longitude)
-                                        // console.log(citydetails)
-                                        // console.log(citydetails.latitude)
-                                        // console.log(citydetails.longitude)
-                                } catch (error) {
-                                        console.error("Failed to fetch city details:", error);
-                                }
-                        } else {
-                                console.log("Selected text:", item.textContent);
-                        }
                         // Close dropdown and clear search
                         dropdown.classList.remove("active");
                         searchInput.value = "";
+
+                        if (!item.dataset.fullObject) {
+                                return;
+                        }
+
+                        const city = JSON.parse(item.dataset.fullObject);
+
+                        // Lock submit for the whole round trip. Without this the
+                        // form can be sent while the previous city's coordinates
+                        // are still the ones in storage.
+                        clearBirthPlace();
+                        setSubmitEnabled(false);
+                        selectedInput.value = "Loading...";
+
+                        try {
+                                const details = await getCityDetails(city.id);
+                                const place = setBirthPlace(city, details);
+                                selectedInput.value = place.label;
+                                setSubmitEnabled(true);
+                        } catch (error) {
+                                console.error("Failed to fetch city details:", error);
+                                selectedInput.value = "Select";
+                                alert("Could not look up that city's coordinates. Please pick it again.");
+                        }
                 }
         });
 
         // 3. API Call with Debounce
         searchInput.addEventListener("input", (e) => {
-                const preSearchValue = e.target.value;
-                const countryID = localStorage.getItem("country_id")
-                const searchValue = `${preSearchValue}&country_id=${countryID}`
+                const searchValue = e.target.value;
+                const countryID = localStorage.getItem("country_id");
 
                 clearTimeout(debounceTimer);
 
                 debounceTimer = setTimeout(async () => {
                         // Reset to default if input is empty
                         if (searchValue.trim() === "") {
-                                listContainer.innerHTML = '<li class="dropdown-item active">Select</li>';
+                                listContainer.innerHTML = '<li class="dropdown-item-2 active">Select</li>';
                                 return;
                         }
 
                         try {
-                                // Pass the search value to your API
-                                const apiResponse = await getCity(searchValue);
-                                // console.log(apiResponse)
-
-                                // Render the new items
+                                // Query and country filter are separate parameters now
+                                const apiResponse = await getCity(searchValue, countryID);
                                 renderDropdownItems(apiResponse);
                         } catch (error) {
                                 console.error("Failed to fetch cities:", error);
-                                listContainer.innerHTML = '<li class="dropdown-item no-results">Error loading data</li>';
+                                listContainer.innerHTML = '<li class="dropdown-item-2 no-results">Error loading data</li>';
                         }
                 }, 200);
         });
@@ -93,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Handle empty API results
                 if (!cities || cities.length === 0) {
-                        listContainer.innerHTML = '<li class="dropdown-item no-results">No results found</li>';
+                        listContainer.innerHTML = '<li class="dropdown-item-2 no-results">No results found</li>';
                         return;
                 }
 
@@ -101,10 +119,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 cities.forEach(city => {
                         const li = document.createElement("li");
                         li.className = "dropdown-item-2";
-                        li.textContent = `${city.name}, ${city.state_name}` || city;
-
+                        li.textContent = city.state_name ? `${city.name}, ${city.state_name}` : city.name;
                         li.dataset.fullObject = JSON.stringify(city);
-
                         listContainer.appendChild(li);
                 });
         }
