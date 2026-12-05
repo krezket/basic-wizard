@@ -4,8 +4,12 @@
 <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>𝕭𝖆𝖘𝖎𝖈 𝖂𝖎𝖟𝖆𝖗𝖉</title>
+        <title>Basic Wizard</title>
         <link rel="icon" type="image/gif" href="./assets/wizard/mago.gif">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;500;700&display=swap">
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="./styles/astrology.css">
 </head>
@@ -21,20 +25,20 @@
                 </header>
 
                         <div class="section-title">
-                                <h1>𝕭𝖎𝖗𝖙𝖍 𝕮𝖍𝖆𝖗𝖙</h1>
-                                <p>𝔈𝔫𝔱𝔢𝔯 𝔶𝔬𝔲𝔯 𝔫𝔞𝔪𝔢, 𝔟𝔦𝔯𝔱𝔥𝔡𝔞𝔶, 𝔭𝔩𝔞𝔠𝔢 𝔬𝔣 𝔟𝔦𝔯𝔱𝔥</p>
+                                <h1>Birth Chart</h1>
+                                <p>Enter your name, birthday, place of birth</p>
                         </div>
 
                 <section class='astrology'>
                         <div class='astro-form-con'>
                                         <form>
                                                 <div class="wizard-name">
-                                                        <label for="wizardName">𝖂𝖎𝖟𝖆𝖗𝖉 𝕹𝖆𝖒𝖊:</label>
+                                                        <label for="wizardName">Wizard Name:</label>
                                                         <input type="text" name="wizardName">
                                                 </div>
 
                                                 <div class="select-con" id="birthday">
-                                                        <label for="month">𝕸𝖔𝖓𝖙𝖍:</label>
+                                                        <label for="month">Month:</label>
                                                         <select id="month" name="month">
                                                                 <option value="1">January</option>
                                                                 <option value="2">February</option>
@@ -50,22 +54,22 @@
                                                                 <option value="12">December</option>
                                                         </select>
 
-                                                        <label for="day">𝕯𝖆𝖞:</label>
+                                                        <label for="day">Day:</label>
                                                         <input type="text" id="day" name="day" inputmode="numeric"
                                                                 autocomplete="off" maxlength="2" pattern="[0-9]{1,2}"
                                                                 placeholder="DD" required>
 
-                                                        <label for="year">𝖄𝖊𝖆𝖗:</label>
+                                                        <label for="year">Year:</label>
                                                         <input type="text" id="year" name="year" inputmode="numeric"
                                                                 autocomplete="off" maxlength="4" pattern="[0-9]{4}"
                                                                 placeholder="YYYY" required>
 
-                                                        <label for="hour">𝕳𝖔𝖚𝖗:</label>
+                                                        <label for="hour">Hour:</label>
                                                         <input type="text" id="hour" name="hour" inputmode="numeric"
                                                                 autocomplete="off" maxlength="2" pattern="[0-9]{1,2}"
                                                                 placeholder="HH (0-23)" required>
 
-                                                        <label for="minute">𝕸𝖎𝖓𝖚𝖙𝖊:</label>
+                                                        <label for="minute">Minute:</label>
                                                         <input type="text" id="minute" name="minute" inputmode="numeric"
                                                                 autocomplete="off" maxlength="2" pattern="[0-9]{1,2}"
                                                                 placeholder="MM" required>
@@ -73,7 +77,7 @@
 
                                                 <div class="dropdown-box" id="pob">
                                                         <div class="selected-item">
-                                                                <label for="country">𝕮𝖔𝖚𝖓𝖙𝖗𝖞:<label>
+                                                                <label for="country">Country:</label>
                                                                         <input type="text" name="country" value="Select"
                                                                                 readonly id="">
                                                         </div>
@@ -88,7 +92,7 @@
                                                 </div>
                                                 <div class="dropdown-box-2">
                                                         <div class="selected-item-2">
-                                                                <label for="city">𝕮𝖎𝖙𝖞:<label>
+                                                                <label for="city">City:</label>
                                                                         <input type="text" name="city" value="Select"
                                                                                 readonly id="">
                                                         </div>
@@ -112,7 +116,7 @@
                                                 <img src="./assets/sun.png" class="planet-bg" alt="Sun">
                                                 <div class="name-title">
                                                         <h1>☉</h1>
-                                                        <h1 id="name">𝕾𝖚𝖓</h1>
+                                                        <h1 id="name">Sun</h1>
                                                         <h1>☉</h1>
                                                 </div>
                                                 <h2 id="sun"></h2>
@@ -122,7 +126,7 @@
                                                 <img src="./assets/moon.png" class="planet-bg" alt="Moon">
                                                 <div class="name-title">
                                                         <h1>☽</h1>
-                                                        <h1 id="name">𝕸𝖔𝖔𝖓</h1>
+                                                        <h1 id="name">Moon</h1>
                                                         <h1>☾</h1>
                                                 </div>
                                                 <h2 id="moon"></h2>
@@ -132,7 +136,7 @@
                                                 <img src="./assets/mercury.png" class="planet-bg" alt="Mercury">
                                                 <div class="name-title">
                                                         <h1>☿</h1>
-                                                        <h1 id="name">𝕸𝖊𝖗𝖈𝖚𝖗𝖞</h1>
+                                                        <h1 id="name">Mercury</h1>
                                                         <h1>☿</h1>
                                                 </div>
                                                 <h2 id="mercury"></h2>
@@ -142,7 +146,7 @@
                                                 <img src="./assets/venus.png" class="planet-bg" alt="Venus">
                                                 <div class="name-title">
                                                         <h1>♀</h1>
-                                                        <h1 id="name">𝖁𝖊𝖓𝖚𝖘<h1>
+                                                        <h1 id="name">Venus</h1>
                                                                 <h1>♀</h1>
                                                 </div>
                                                 <h2 id="venus"></h2>
@@ -152,7 +156,7 @@
                                                 <img src="./assets/mars.png" class="planet-bg" alt="Mars">
                                                 <div class="name-title">
                                                         <h1>♂</h1>
-                                                        <h1 id="name">𝕸𝖆𝖗𝖘<h1>
+                                                        <h1 id="name">Mars</h1>
                                                                 <h1>♂</h1>
                                                 </div>
                                                 <h2 id="mars"></h2>
@@ -162,7 +166,7 @@
                                                 <img src="./assets/jupiter.png" class="planet-bg" alt="Jupiter">
                                                 <div class="name-title">
                                                         <h1>♃</h1>
-                                                        <h1 id="name">𝕵𝖚𝖕𝖎𝖙𝖊𝖗<h1>
+                                                        <h1 id="name">Jupiter</h1>
                                                                 <h1>♃</h1>
                                                 </div>
                                                 <h2 id="jupiter"></h2>
@@ -172,7 +176,7 @@
                                                 <img src="./assets/saturn.png" class="planet-bg" alt="Saturn">
                                                 <div class="name-title">
                                                         <h1>♄</h1>
-                                                        <h1 id="name">𝕾𝖆𝖙𝖚𝖗𝖓<h1>
+                                                        <h1 id="name">Saturn</h1>
                                                                 <h1>♄</h1>
                                                 </div>
                                                 <h2 id="saturn"></h2>
@@ -182,7 +186,7 @@
                                                 <img src="./assets/uranus.png" class="planet-bg" alt="Uranus">
                                                 <div class="name-title">
                                                         <h1>♅</h1>
-                                                        <h1 id="name">𝖀𝖗𝖆𝖓𝖚𝖘<h1>
+                                                        <h1 id="name">Uranus</h1>
                                                                 <h1>♅</h1>
                                                 </div>
                                                 <h2 id="uranus"></h2>
@@ -192,7 +196,7 @@
                                                 <img src="./assets/neptune.png" class="planet-bg" alt="Neptune">
                                                 <div class="name-title">
                                                         <h1>♆</h1>
-                                                        <h1 id="name">𝕹𝖊𝖕𝖙𝖚𝖓𝖊<h1>
+                                                        <h1 id="name">Neptune</h1>
                                                                 <h1>♆</h1>
                                                 </div>
                                                 <h2 id="neptune"></h2>
@@ -202,7 +206,7 @@
                                                 <img src="./assets/pluto.png" class="planet-bg" alt="Pluto">
                                                 <div class="name-title">
                                                         <h1>♇</h1>
-                                                        <h1 id="name">𝕻𝖑𝖚𝖙𝖔<h1>
+                                                        <h1 id="name">Pluto</h1>
                                                                 <h1>♇</h1>
                                                 </div>
                                                 <h2 id="pluto"></h2>
@@ -211,7 +215,7 @@
                                         <div class="title-sign">
                                                 <div class="name-title">
                                                         <h1>☊</h1>
-                                                        <h1 id="name">𝕬𝖘𝖈𝖊𝖓𝖉𝖆𝖓𝖙<h1>
+                                                        <h1 id="name">Ascendant</h1>
                                                                 <h1>☊</h1>
                                                 </div>
                                                 <h2 id="ascendant"></h2>
@@ -220,7 +224,7 @@
                                         <div class="title-sign">
                                                 <div class="name-title">
                                                         <h1>☋</h1>
-                                                        <h1 id="name">𝕯𝖊𝖘𝖈𝖊𝖓𝖉𝖆𝖓𝖙<h1>
+                                                        <h1 id="name">Descendant</h1>
                                                                 <h1>☋</h1>
                                                 </div>
                                                 <h2 id="descendant"></h2>
@@ -229,7 +233,7 @@
                                         <div class="title-sign">
                                                 <div class="name-title">
                                                         <h1>⚷</h1>
-                                                        <h1 id="name">𝕮𝖍𝖎𝖗𝖔𝖓<h1>
+                                                        <h1 id="name">Chiron</h1>
                                                                 <h1>⚷</h1>
                                                 </div>
                                                 <h2 id="chiron"></h2>
@@ -238,7 +242,7 @@
                                         <div class="title-sign">
                                                 <div class="name-title">
                                                         <h1>⚸</h1>
-                                                        <h1 id="name">𝕷𝖎𝖑𝖎𝖙𝖍<h1>
+                                                        <h1 id="name">Lilith</h1>
                                                                 <h1>⚸</h1>
                                                 </div>
                                                 <h2 id="mean_lilith"></h2>
