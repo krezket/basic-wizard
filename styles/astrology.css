@@ -328,6 +328,24 @@ option {
         0 2px 4px rgba(0,0,0,0.8);
 }
 
+/* Locked until a city's coordinates have been resolved */
+.form-submit:disabled,
+.form-submit:disabled:hover {
+    cursor: not-allowed;
+    opacity: 0.45;
+    transform: none;
+    background: linear-gradient(to bottom, #3a322c, #1a1614);
+    box-shadow:
+        0 0 0 4px #1a1614,
+        0 0 0 6px #a8b2bc,
+        inset 0 0 15px rgba(0,0,0,0.9),
+        0 8px 15px rgba(0,0,0,0.6);
+}
+
+.form-submit:disabled h3 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,1);
+}
+
 @keyframes fadeIn {
         from {
                 opacity: 0;
