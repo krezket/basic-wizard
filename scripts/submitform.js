@@ -1,4 +1,5 @@
 import { getBirthPlace } from './location.js';
+import { attachNumericInputs, readBirthFields } from './birthfields.js';
 
 const H_URL = "https://basic-wizard-backend-04b2d718d7ba.herokuapp.com/api/astrologer"
 // const H_URL = "http://localhost:3000/api/astrologer";
@@ -16,12 +17,22 @@ async function submitForm(submitButton) {
         return;
     }
 
+    const { values, errors } = readBirthFields();
+
+    if (errors.length > 0) {
+        alert(`Check your birth date and time:\n${errors.join('\n')}`);
+        return;
+    }
+
     // Named fields only, so the dropdown search boxes stay out of the payload.
     const formValues = {};
 
     document.querySelectorAll('form input[name], form select[name]').forEach(field => {
         formValues[field.name] = field.value;
     });
+
+    // Validated numbers, not raw strings
+    Object.assign(formValues, values);
 
     // Full precision. Rounding these moves the ascendant and every house cusp.
     formValues.latitude = place.latitude;
@@ -93,6 +104,8 @@ async function submitForm(submitButton) {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+    attachNumericInputs();
+
     const submitButton = document.querySelector('#submit-chart');
 
     if (submitButton) {
