@@ -3,6 +3,22 @@
         font-family: system-ui, -apple-system, sans-serif;
 }
 
+/* Gothic display face for headings, labels and buttons. Typed values and
+   the footer stay in the system font, where legibility matters most. */
+h1,
+h2,
+label,
+.section-title p,
+.form-submit h3 {
+        font-family: "Grenze Gotisch", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+}
+
+h1 {
+        font-weight: 700;
+}
+
 .astrology {
         display: flex;
         justify-content: center;
@@ -306,7 +322,7 @@ option {
 
 .form-submit h3 {
     margin: 0;
-    font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; 
+    font-family: "Grenze Gotisch", "Palatino Linotype", "Book Antiqua", Palatino, serif;
     font-size: 1.4rem;
     font-weight: 700;
     text-transform: uppercase;
